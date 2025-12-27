@@ -77,9 +77,9 @@ def read_mask(validation_mask, fps, n_total_frames, img_size, mask_dilation_iter
         print("Error: Could not open mask video.")
         exit()
     mask_fps = cap.get(cv2.CAP_PROP_FPS)
-    if mask_fps != fps:
+    if abs(mask_fps - fps) > 0.1:
         cap.release()
-        raise ValueError("The frame rate of all input videos needs to be consistent.")
+        raise ValueError(f"The frame rate of all input videos needs to be consistent but got {mask_fps} and {fps} with difference {abs(mask_fps - fps)}")
 
     masks = []
     masked_images = []
